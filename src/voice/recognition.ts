@@ -128,6 +128,12 @@ export function startSpeechRecognition(
     const code = ev.error || 'unknown';
     if (code === 'not-allowed' || code === 'service-not-allowed') {
       callbacks.onError('Microphone permission was denied. You can type your details below.');
+    } else if (code === 'network') {
+      callbacks.onError(
+        'Browser speech service is blocked or offline (Brave blocks Google Speech API). Use Google Chrome for live voice, or type / pick a Sample below.'
+      );
+    } else if (code === 'audio-capture') {
+      callbacks.onError('No microphone was found. You can type your details or use a Sample below.');
     } else if (code === 'no-speech') {
       callbacks.onError('No speech detected. Try speaking closer or type below.');
     } else {
