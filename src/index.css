@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #fff8f5;
+  --color-cream-dark: #f4ece8;
+  --color-surface: #ffffff;
+  --color-surface-low: #faf2ee;
+  --color-border: #d8c3ad;
+  --color-ink: #1e1b19;
+  --color-ink-muted: #534434;
+  --color-marigold: #f59e0b;
+  --color-marigold-ink: #2a1700;
+  --color-marigold-fixed: #ffddb8;
+  --color-alert: #b6191a;
+  --color-alert-fixed: #ffdad6;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}

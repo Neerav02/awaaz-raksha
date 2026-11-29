@@ -1,0 +1,55 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    colors: {
+      cream: 'var(--color-cream)',
+      'cream-dark': 'var(--color-cream-dark)',
+      surface: 'var(--color-surface)',
+      'surface-low': 'var(--color-surface-low)',
+      border: 'var(--color-border)',
+      ink: 'var(--color-ink)',
+      'ink-muted': 'var(--color-ink-muted)',
+      marigold: 'var(--color-marigold)',
+      'marigold-ink': 'var(--color-marigold-ink)',
+      'marigold-fixed': 'var(--color-marigold-fixed)',
+      alert: 'var(--color-alert)',
+      'alert-fixed': 'var(--color-alert-fixed)',
+      transparent: 'transparent',
+    },
+    fontFamily: {
+      sans: [
+        '"Noto Sans"',
+        '"Noto Sans Devanagari"',
+        '"Noto Sans Tamil"',
+        '"Noto Sans Bengali"',
+        '"Noto Sans Telugu"',
+        'system-ui',
+        'sans-serif',
+      ],
+      serif: [
+        '"Noto Sans"',
+        '"Noto Sans Devanagari"',
+        '"Noto Sans Tamil"',
+        '"Noto Sans Bengali"',
+        '"Noto Sans Telugu"',
+        'sans-serif',
+      ],
+    },
+    borderRadius: {
+      none: '0px',
+      card: '0.5rem',
+      btn: '0.25rem',
+      lg: '0.25rem',
+      xl: '0.5rem',
+      full: '9999px',
+    },
+    boxShadow: {
+      none: 'none',
+      hard: '0 1px 2px rgba(30, 27, 25, 0.06)',
+      'hard-sm': '0 1px 2px rgba(30, 27, 25, 0.04)',
+    },
+    extend: {},
+  },
+  plugins: [],
+};
