@@ -1,6 +1,6 @@
 export interface SampleComplaint {
   id: string;
-  language: 'hi' | 'ta' | 'bn' | 'te' | 'en';
+  language: 'hi' | 'ta' | 'bn' | 'te' | 'kn' | 'en';
   label: string;
   transcript: string;
 }
@@ -40,6 +40,13 @@ export const SAMPLE_COMPLAINTS: SampleComplaint[] = [
     label: 'Sample: English refund fraud',
     transcript:
       'On 28/11/2026 at 14:20 a caller claiming to be Kotak support made me send Rs 12,500 via PhonePe, UTR 812345678905, number +91 98444 55566',
+  },
+  {
+    id: 'kn-upi',
+    language: 'kn',
+    label: 'Sample: Kannada-English UPI scam',
+    transcript:
+      'ನಿನ್ನೆ 11:30 am Canara bank KYC call came, I sent Rs 30,000 via Google Pay, UTR 912345678906, phone 9855566677',
   },
 ];
 

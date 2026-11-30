@@ -202,7 +202,7 @@ export function extractDate(text: string, referenceDate = new Date()): Extracted
   const lower = cleaned.toLowerCase();
   const formatISO = (d: Date) => d.toISOString().slice(0, 10);
 
-  if (/\b(?:today|aaj|आज|இன்று|আজ|ఈరోజు)\b/i.test(lower)) {
+  if (/(?:^|\s)(?:today|aaj|आज|இன்று|আজ|ఈరోజు|ಇಂದು)(?=\s|$|[.,!?])/i.test(lower)) {
     return {
       value: `${formatISO(referenceDate)} (approximate)`,
       status: 'needs_check',
@@ -210,7 +210,7 @@ export function extractDate(text: string, referenceDate = new Date()): Extracted
     };
   }
 
-  if (/\b(?:yesterday|kal|कल|நேற்று|গতকাল|నిన్న)\b/i.test(lower)) {
+  if (/(?:^|\s)(?:yesterday|kal|कल|நேற்று|গতকাল|నిన్న|ನಿನ್ನೆ)(?=\s|$|[.,!?])/i.test(lower)) {
     const y = new Date(referenceDate);
     y.setDate(y.getDate() - 1);
     return {
@@ -234,7 +234,7 @@ export function extractContactMethod(text: string): ExtractedField<ContactMethod
   if (/\b(?:link|url|website|apk)\b/i.test(lower)) {
     return { value: 'link', status: 'extracted' };
   }
-  if (/\b(?:call|phone\s*call|called|aaya\s*tha|ka\s*call|பேசி|ফোন|కాల్)\b/i.test(lower)) {
+  if (/\b(?:call|phone\s*call|called|aaya\s*tha|ka\s*call|பேசி|ফোন|కాల్|ಕರೆ)\b/i.test(lower)) {
     return { value: 'call', status: 'extracted' };
   }
   return { value: null, status: 'empty' };

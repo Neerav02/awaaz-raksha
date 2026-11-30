@@ -14,10 +14,11 @@ describe('T-NUM: Multilingual Indian Number Engine', () => {
     expect(parseAmount('four thousand')).toBe(4000);
   });
 
-  it('parses Tamil, Bengali, and Telugu amounts', () => {
+  it('parses Tamil, Bengali, Telugu, and Kannada amounts', () => {
     expect(parseAmount('நாற்பதாயிரம்')).toBe(40000);
     expect(parseAmount('চল্লিশ হাজার')).toBe(40000);
     expect(parseAmount('నలభై వేలు')).toBe(40000);
+    expect(parseAmount('ನಲವತ್ತು ಸಾವಿರ')).toBe(40000);
   });
 
   it('handles voice correction "40,000 not 4,000"', () => {

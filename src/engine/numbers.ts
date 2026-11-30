@@ -17,10 +17,13 @@ const NATIVE_DIGIT_MAP: Record<string, string> = {
   // Telugu
   '౦': '0', '౧': '1', '౨': '2', '౩': '3', '౪': '4',
   '౫': '5', '౬': '6', '౭': '7', '౮': '8', '౯': '9',
+  // Kannada
+  '೦': '0', '೧': '1', '೨': '2', '೩': '3', '೪': '4',
+  '೫': '5', '೬': '6', '೭': '7', '೮': '8', '೯': '9',
 };
 
 export function normalizeDigits(input: string): string {
-  return input.replace(/[०-९০-৯௦-௯౦-౯]/g, (ch) => NATIVE_DIGIT_MAP[ch] ?? ch);
+  return input.replace(/[०-९০-৯௦-௯౦-౯೦-೯]/g, (ch) => NATIVE_DIGIT_MAP[ch] ?? ch);
 }
 
 const WORD_VALUES: Record<string, number> = {
@@ -62,6 +65,11 @@ const WORD_VALUES: Record<string, number> = {
   'ఆరు': 6, 'ఏడు': 7, 'ఎనిమిది': 8, 'తొమ్మిది': 9, 'పది': 10,
   'ఇరవై': 20, 'ముప్పై': 30, 'నలభై': 40, 'యాభై': 50,
   'అరవై': 60, 'డెబ్బై': 70, 'ఎనభై': 80, 'తొంభై': 90,
+  // Kannada
+  'ಒಂದು': 1, 'ಎರಡು': 2, 'ಮೂರು': 3, 'ನಾಲ್ಕು': 4, 'ಐದು': 5,
+  'ಆರು': 6, 'ಏಳು': 7, 'ಎಂಟು': 8, 'ಒಂಬತ್ತು': 9, 'ಹತ್ತು': 10,
+  'ಇಪ್ಪತ್ತು': 20, 'ಮೂವತ್ತು': 30, 'ನಲವತ್ತು': 40, 'ಐವತ್ತು': 50,
+  'ಅರವತ್ತು': 60, 'ಎಪ್ಪತ್ತು': 70, 'ಎಂಬತ್ತು': 80, 'ತೊಂಬತ್ತು': 90,
 };
 
 const SCALE_VALUES: Record<string, number> = {
@@ -78,6 +86,8 @@ const SCALE_VALUES: Record<string, number> = {
   'শো': 100, 'শত': 100, 'হাজার': 1000, 'লক্ষ': 100000, 'লাখ': 100000, 'কোটি': 10000000,
   // Telugu
   'వంద': 100, 'వందల': 100, 'వేయి': 1000, 'వేలు': 1000, 'లక్ష': 100000, 'లక్షల': 100000, 'కోటి': 10000000,
+  // Kannada
+  'ನೂರು': 100, 'ಸಾವಿರ': 1000, 'ಲಕ್ಷ': 100000, 'ಕೋಟಿ': 10000000,
 };
 
 /**
@@ -221,7 +231,7 @@ export function extractAmountFromSentence(text: string): number | null {
 
   // Match number + Indian scale word in any supported script
   const scaleRegex = new RegExp(
-    `((?:[\\d,.]+|\\b(?:ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|das|bees|tees|chalis|chaalis|pachas|saath|sattar|assi|nabbe|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b|[\\u0900-\\u097F\\u0980-\\u09FF\\u0B80-\\u0BFF\\u0C00-\\u0C7F]+)(?:\\s+(?:and|aur|[\\d,.]+|[a-zA-Z]+|[\\u0900-\\u097F\\u0980-\\u09FF\\u0B80-\\u0BFF\\u0C00-\\u0C7F]+)){0,4}\\s*(?:hazaar|hazar|lakh|lakhs|lac|crore|thousand|hundred|हज़ार|हजार|लाख|करोड़|ஆயிரம்|லட்சம்|இலட்சம்|হাজার|লক্ষ|লাখ|వేలు|వేయి|లక్ష|లక్షల))`,
+    `((?:[\\d,.]+|\\b(?:ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|das|bees|tees|chalis|chaalis|pachas|saath|sattar|assi|nabbe|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b|[\\u0900-\\u097F\\u0980-\\u09FF\\u0B80-\\u0BFF\\u0C00-\\u0C7F\\u0C80-\\u0CFF]+)(?:\\s+(?:and|aur|[\\d,.]+|[a-zA-Z]+|[\\u0900-\\u097F\\u0980-\\u09FF\\u0B80-\\u0BFF\\u0C00-\\u0C7F\\u0C80-\\u0CFF]+)){0,4}\\s*(?:hazaar|hazar|lakh|lakhs|lac|crore|thousand|hundred|हज़ार|हजार|लाख|करोड़|ஆயிரம்|லட்சம்|இலட்சம்|হাজার|লক্ষ|লাখ|వేలు|వేయి|లక్ష|లక్షల|ಸಾವಿರ|ಲಕ್ಷ|ಕೋಟಿ))`,
     'i'
   );
   const scaleMatch = cleaned.match(scaleRegex);

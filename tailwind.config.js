@@ -24,6 +24,7 @@ export default {
         '"Noto Sans Tamil"',
         '"Noto Sans Bengali"',
         '"Noto Sans Telugu"',
+        '"Noto Sans Kannada"',
         'system-ui',
         'sans-serif',
       ],

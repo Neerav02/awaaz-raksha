@@ -12,7 +12,7 @@ export function LanguagePicker({ selected, onSelect, heading }: LanguagePickerPr
       <h2 className="text-sm font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
         {heading}
       </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         {LANGUAGES.map((item) => {
           const isActive = selected === item.code;
           return (

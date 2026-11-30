@@ -54,6 +54,7 @@ describe('T-EXT: 5 sample spoken complaints (40 fields, >=36 correct, 0 invented
       { amount: 15000, bank: 'ICICI Bank', upi: 'Paytm', utr: '612345678903', phone: '9822233344', contact: 'call' },
       { amount: 50000, bank: 'Axis Bank', upi: 'BHIM UPI', utr: '712345678904', phone: '9833344455', contact: 'sms' },
       { amount: 12500, bank: 'Kotak Mahindra Bank', upi: 'PhonePe', utr: '812345678905', phone: '9844455566', contact: 'call' },
+      { amount: 30000, bank: 'Canara Bank', upi: 'Google Pay', utr: '912345678906', phone: '9855566677', contact: 'call' },
     ];
 
     let correct = 0;
@@ -70,7 +71,7 @@ describe('T-EXT: 5 sample spoken complaints (40 fields, >=36 correct, 0 invented
       if (f.contactMethod.value === exp.contact) correct++;
     });
 
-    expect(correct).toBeGreaterThanOrEqual(36);
+    expect(correct).toBeGreaterThanOrEqual(44);
   });
 
   it('never invents missing fields and limits Q&A to at most 8', () => {

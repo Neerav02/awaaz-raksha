@@ -20,7 +20,7 @@ describe('T-QA: Question Flow Rules', () => {
   });
 
   it('keeps every spoken question <= 2 sentences and each sentence <= 15 words', () => {
-    const langs: LangCode[] = ['en', 'hi', 'ta', 'bn', 'te'];
+    const langs: LangCode[] = ['en', 'hi', 'ta', 'bn', 'te', 'kn'];
     for (const lang of langs) {
       const bundle = getBundle(lang);
       for (const q of Object.values(bundle.questions)) {

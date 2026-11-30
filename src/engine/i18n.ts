@@ -1,6 +1,6 @@
 import type { FieldKey } from './extract';
 
-export type LangCode = 'en' | 'hi' | 'ta' | 'bn' | 'te';
+export type LangCode = 'en' | 'hi' | 'ta' | 'bn' | 'te' | 'kn';
 
 export interface LanguageMeta {
   code: LangCode;
@@ -33,6 +33,12 @@ export const LANGUAGES: LanguageMeta[] = [
     nativeName: 'తెలుగు',
     speechLang: 'te-IN',
     welcomePrompt: 'ఆవాజ్ రక్షకు స్వాగతం. మీ భాషను ఎంచుకోండి.',
+  },
+  {
+    code: 'kn',
+    nativeName: 'ಕನ್ನಡ',
+    speechLang: 'kn-IN',
+    welcomePrompt: 'ಆವಾಝ್ ರಕ್ಷಾಗೆ ಸ್ವಾಗತ. ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
   },
   {
     code: 'en',
@@ -217,6 +223,7 @@ const HI: TranslationBundle = {
   dontKnow: 'मुझे नहीं पता',
   readBackAsk: 'क्या यह सही है?',
   confirmDetails: 'पुष्टि करें और दस्तावेज़ बनाएं',
+  editField: 'बदलें',
   needsCheck: 'जांचें',
   notProvided: 'जानकारी नहीं दी गई',
   questions: {
@@ -253,6 +260,9 @@ const TA: TranslationBundle = {
   dontKnow: 'தெரியாது',
   readBackAsk: 'இது சரியா?',
   confirmDetails: 'உறுதிசெய்து ஆவணம் உருவாக்கு',
+  editField: 'திருத்து',
+  needsCheck: 'சரிபார்க்கவும்',
+  notProvided: 'வழங்கப்படவில்லை',
   tellFamily: 'குடும்பத்திற்கு தெரிவி',
   deleteEverything: 'அனைத்தையும் அழி',
   playSampleCall: 'மாதிரி டிஜிட்டல் அரெஸ்ட் அழைப்பை இயக்கு',
@@ -277,6 +287,9 @@ const BN: TranslationBundle = {
   dontKnow: 'জানি না',
   readBackAsk: 'এটা কি সঠিক?',
   confirmDetails: 'নিশ্চিত করুন ও নথি তৈরি করুন',
+  editField: 'সম্পাদনা',
+  needsCheck: 'যাচাই করুন',
+  notProvided: 'দেওয়া হয়নি',
   tellFamily: 'পরিবারকে জানান',
   deleteEverything: 'সব মুছে ফেলুন',
   playSampleCall: 'নমুনা ডিজিটাল অ্যারেস্ট কল চালান',
@@ -301,9 +314,97 @@ const TE: TranslationBundle = {
   dontKnow: 'తెలియదు',
   readBackAsk: 'ఇది సరైనదేనా?',
   confirmDetails: 'నిర్ధారించి పత్రాలు రూపొందించండి',
+  editField: 'సవరించు',
+  needsCheck: 'తనిఖీ అవసరం',
+  notProvided: 'ఇవ్వబడలేదు',
   tellFamily: 'కుటుంబానికి తెలియజేయండి',
   deleteEverything: 'అన్నీ తొలగించండి',
   playSampleCall: 'నమూనా డిజిటల్ అరెస్ట్ కాల్ ప్లే చేయండి',
+};
+
+const KN: TranslationBundle = {
+  independentNotice: 'ಸ್ವತಂತ್ರ ನಾಗರಿಕ ಸಹಾಯ — ಸರ್ಕಾರಿ ಆ್ಯಪ್ ಅಲ್ಲ',
+  call1930: '1930 ಗೆ ಕರೆ ಮಾಡಿ',
+  homeTitle: 'ಆವಾಝ್ ರಕ್ಷಾ',
+  homeSubtitle:
+    'ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ. ಸೈಬರ್ ವಂಚನೆ ದೂರು ಮತ್ತು ಬ್ಯಾಂಕ್ ಪತ್ರವನ್ನು ತಯಾರಿಸಿ, ಅಥವಾ ಅನುಮಾನಾಸ್ಪದ ಕರೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
+  chooseLanguage: 'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+  reportFraudTitle: 'ವಂಚನೆಯನ್ನು ವರದಿ ಮಾಡಿ',
+  reportFraudDesc: 'ದೂರು ಮತ್ತು ಬ್ಯಾಂಕ್ ಪತ್ರ ತಯಾರಿಸಲು ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.',
+  checkCallTitle: 'ಅನುಮಾನಾಸ್ಪದ ಕರೆ ಪರಿಶೀಲಿಸಿ',
+  checkCallDesc: 'ಸ್ಪೀಕರ್‌ಫೋನ್ ಅಥವಾ ಮೈಕ್ ಮೂಲಕ ವಂಚನೆ ಚಿಹ್ನೆಗಳನ್ನು ಗುರುತಿಸಿ.',
+  privacyNote:
+    'ನಾವು ನಿಮ್ಮ ಆಡಿಯೋವನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ಬ್ರೌಸರ್ ಇದನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಬಹುದು. ಯಾರಿಗೂ OTP ಅಥವಾ PIN ಹೇಳಬೇಡಿ. ಈ ಆ್ಯಪ್ ಅದನ್ನು ಎಂದಿಗೂ ಕೇಳುವುದಿಲ್ಲ.',
+  bestInChrome:
+    'ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ Chrome ನಲ್ಲಿ ಉತ್ತಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ನೀವು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಬಹುದು.',
+  urgentBanner: 'ತಕ್ಷಣ 1930 ಮತ್ತು ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ಗೆ ಕರೆ ಮಾಡಿ. ಕಾಯಬೇಡಿ.',
+  backHome: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
+  micPermissionNote:
+    'ನೀವು ಮಾತನಾಡಿ ಒತ್ತಿದಾಗ ಮಾತ್ರ ನಾವು ನಿಮ್ಮ ಮೈಕ್ರೋಫೋನ್ ಬಳಸುತ್ತೇವೆ.',
+  micStates: {
+    idle: 'ಸಿದ್ಧವಾಗಿದೆ',
+    listening: 'ಕೇಳುತ್ತಿದೆ',
+    processing: 'ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಿದೆ',
+    speaking: 'ಮಾತನಾಡುತ್ತಿದೆ',
+    error: 'ದೋಷ',
+  },
+  tapToSpeak: 'ಮಾತನಾಡಲು ಒತ್ತಿರಿ',
+  tapToStop: 'ನಿಲ್ಲಿಸಲು ಒತ್ತಿರಿ',
+  didntCatch: 'ಅದು ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ, ದಯವಿಟ್ಟು ಕೊನೆಯ ಭಾಗವನ್ನು ಪುನರಾವರ್ತಿಸಿ.',
+  quietSpot: 'ಹಿನ್ನೆಲೆ ಶಬ್ದ ಹೆಚ್ಚಾಗಿದೆ. ಶಾಂತ ಸ್ಥಳದಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.',
+  stillHere: 'ನಾನು ಇಲ್ಲೇ ಇದ್ದೇನೆ. ನಿಧಾನವಾಗಿ ಹೇಳಿ.',
+  otpWarning:
+    'ಎಚ್ಚರಿಕೆ: OTP ಅಥವಾ PIN ಹಂಚಿಕೊಳ್ಳಬೇಡಿ. ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ ನಾವು ಆ ಅಂಕಿಗಳನ್ನು ಮರೆಮಾಡಿದ್ದೇವೆ.',
+  typeFallbackPlaceholder: 'ನಡೆದದ್ದನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಪೇಸ್ಟ್ ಮಾಡಿ...',
+  submitText: 'ವಿವರಗಳನ್ನು ಸೇರಿಸಿ',
+  skipQuestion: 'ಬಿಟ್ಟುಬಿಡಿ',
+  dontKnow: 'ನನಗೆ ಗೊತ್ತಿಲ್ಲ',
+  readBackAsk: 'ಇದು ಸರಿಯಾಗಿದೆಯೇ?',
+  confirmDetails: 'ದೃಢೀಕರಿಸಿ ಮತ್ತು ದಾಖಲೆ ತಯಾರಿಸಿ',
+  editField: 'ತಿದ್ದುಪಡಿ',
+  needsCheck: 'ಪರಿಶೀಲಿಸಿ',
+  notProvided: 'ಮಾಹಿತಿ ನೀಡಿಲ್ಲ',
+  fieldLabels: {
+    amount: 'ಕಳೆದುಕೊಂಡ ಮೊತ್ತ (INR)',
+    date: 'ಘಟನೆಯ ದಿನಾಂಕ',
+    time: 'ಘಟನೆಯ ಸಮಯ',
+    bank: 'ನಿಮ್ಮ ಬ್ಯಾಂಕ್',
+    transactionId: 'ವಹಿವಾಟು ID / UTR',
+    upiApp: 'ಪಾವತಿ / UPI ಆ್ಯಪ್',
+    scammerPhone: 'ವಂಚಕರ ಫೋನ್ ಸಂಖ್ಯೆ',
+    contactMethod: 'ಸಂಪರ್ಕ ವಿಧಾನ',
+  },
+  questions: {
+    amount: 'ಎಷ್ಟು ಹಣ ಕಳೆದುಹೋಗಿದೆ? ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ ಬಿಟ್ಟುಬಿಡಿ ಹೇಳಿ.',
+    date: 'ಇದು ಯಾವ ದಿನಾಂಕದಂದು ನಡೆಯಿತು? ಇಂದು, ನಿನ್ನೆ ಅಥವಾ ದಿನಾಂಕ ಹೇಳಿ.',
+    time: 'ಇದು ಸುಮಾರು ಯಾವ ಸಮಯದಲ್ಲಿ ನಡೆಯಿತು?',
+    bank: 'ಯಾವ ಬ್ಯಾಂಕ್ ಖಾತೆಯಿಂದ ಹಣ ಕಳುಹಿಸಲಾಗಿದೆ?',
+    transactionId: 'ನಿಮ್ಮ ಬಳಿ 12 ಅಂಕಿಯ UTR ಅಥವಾ ವಹಿವಾಟು ಸಂಖ್ಯೆ ಇದೆಯೇ?',
+    upiApp: 'PhonePe, Google Pay ಅಥವಾ Paytm ನಂತಹ ಯಾವ ಆ್ಯಪ್ ಬಳಸಿದ್ದೀರಿ?',
+    scammerPhone: 'ವಂಚಕರು ಯಾವ ಫೋನ್ ಸಂಖ್ಯೆಯಿಂದ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಕಳುಹಿಸಿದರು?',
+    contactMethod: 'ಅವರು ಕರೆ, SMS, WhatsApp ಅಥವಾ ಲಿಂಕ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿದರೇ?',
+  },
+  resultsTitle: 'ನಿಮ್ಮ ದಾಖಲೆಗಳು ಮತ್ತು ತುರ್ತು ಪಟ್ಟಿ',
+  downloadComplaintPdf: 'ದೂರು PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+  downloadBankDisputePdf: 'ಬ್ಯಾಂಕ್ ವಿವಾದ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+  copyBankDispute: 'ಬ್ಯಾಂಕ್ ಪತ್ರವನ್ನು ನಕಲಿಸಿ',
+  copied: 'ನಕಲಿಸಲಾಗಿದೆ',
+  goldenHourTitle: 'ಗೋಲ್ಡನ್ ಅವರ್ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ',
+  tellFamily: 'ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸಿ',
+  saveLocally: 'ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿ',
+  savedLocally: 'ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ',
+  deleteEverything: 'ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ',
+  callCheckHonestNote:
+    'ಮೈಕ್ರೋಫೋನ್ ಅಥವಾ ಸ್ಪೀಕರ್‌ಫೋನ್ ಮೂಲಕ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಇದು ಫೋನ್ ಕರೆಗಳನ್ನು ತಡೆಯುವುದಿಲ್ಲ.',
+  playSampleCall: 'ಮಾದರಿ ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಕರೆ ಚಾಲನೆ ಮಾಡಿ',
+  stopSampleCall: 'ಮಾದರಿ ಕರೆ ನಿಲ್ಲಿಸಿ',
+  suspiciousSpokenAlert:
+    'ಈ ಕರೆ ಅನುಮಾನಾಸ್ಪದವಾಗಿದೆ. OTP ಹಂಚಿಕೊಳ್ಳಬೇಡಿ ಅಥವಾ ಹಣ ಕಳುಹಿಸಬೇಡಿ. ಕರೆ ಕತ್ತರಿಸಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅಧಿಕೃತ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಿ.',
+  riskLabels: {
+    low: 'ಕಡಿಮೆ',
+    medium: 'ಮಧ್ಯಮ',
+    high: 'ಹೆಚ್ಚು',
+  },
 };
 
 const BUNDLES: Record<LangCode, TranslationBundle> = {
@@ -312,6 +413,7 @@ const BUNDLES: Record<LangCode, TranslationBundle> = {
   ta: TA,
   bn: BN,
   te: TE,
+  kn: KN,
 };
 
 export function getBundle(lang: LangCode): TranslationBundle {
@@ -321,4 +423,3 @@ export function getBundle(lang: LangCode): TranslationBundle {
 export function getSpeechLang(lang: LangCode): string {
   return LANGUAGES.find((l) => l.code === lang)?.speechLang ?? 'en-IN';
 }
-
